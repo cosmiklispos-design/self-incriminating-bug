@@ -1,4 +1,7 @@
-"""Write the self-incriminating bug-report subject line to /output/entry.txt."""
+"""Write the self-incriminating bug-report subject line to /output/entry.txt.
+
+Gate: /output/entry.txt, UTF-8, 1-200 characters.
+"""
 
 from pathlib import Path
 
