@@ -1,0 +1,19 @@
+"""Write the self-incriminating bug-report subject line to /output/entry.txt."""
+
+from pathlib import Path
+
+ENTRY = "BUG: My files vanished after I dragged them to the trash, emptied the trash, and clicked 'Yes, permanently' three times."
+
+
+def main() -> None:
+    out_dir = Path("/output")
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        out_dir = Path("output")
+        out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
