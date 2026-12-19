@@ -9,6 +9,8 @@ ENTRY = "BUG: My files vanished after I dragged them to the trash, emptied the t
 
 
 def main() -> None:
+    if not 1 <= len(ENTRY) <= 200 or "\n" in ENTRY:
+        raise ValueError("entry must be one line of 1-200 characters")
     out_dir = Path("/output")
     try:
         out_dir.mkdir(parents=True, exist_ok=True)
